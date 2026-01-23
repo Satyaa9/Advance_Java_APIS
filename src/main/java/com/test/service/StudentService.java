@@ -5,6 +5,11 @@ import java.util.List;
 import com.test.entity.Student;
 
 public interface StudentService {
+	
+	void deleteStudent(int id);
+	
+	Student updateStudent(int id, Student student);
+	
 	Student getStudent();
 	
 	String getStudentName();

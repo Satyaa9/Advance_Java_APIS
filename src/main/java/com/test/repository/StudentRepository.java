@@ -11,5 +11,6 @@ import com.test.entity.Student;
 public interface StudentRepository extends JpaRepository<Student, Integer>{
 	List<Student> findByAge(int age);
 	List<Student> findByName(String name);
+	
 
 }

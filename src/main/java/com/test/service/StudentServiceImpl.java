@@ -13,6 +13,10 @@ public class StudentServiceImpl implements StudentService {
 	@Autowired
 	private StudentRepository studentRepository;
 	
+	public void deleteStudent(int id) {
+		studentRepository.deleteById(id);
+	}
+	
 	public Student getStudent() {
 		return new Student();
 	}
@@ -35,6 +39,15 @@ public class StudentServiceImpl implements StudentService {
 	
 	public List<Student> getStudentByName(String name){
 		return studentRepository.findByName(name);
+	}
+	
+	public Student updateStudent(int id , Student student) {
+		Student existingStudent = studentRepository.findById(id).orElseThrow(() -> new RuntimeException("Student Not Found of this id"+id));
+		
+		existingStudent.setName(student.getName());
+		existingStudent.setAge(student.getAge());
+		
+		return studentRepository.save(existingStudent);
 	}
 
 }
